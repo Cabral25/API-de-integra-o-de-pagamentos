@@ -1,0 +1,26 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivo de variáveis de ambiente (contém credenciais da Pagsmile, crítico)
+.env
+.env.*
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Histórico do Git e arquivos de configuração
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+
+# Cache de testes e ferramentas
+.pytest_cache/
+.mypy_cache/
+
+# Outros
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+# Variáveis de ambiente
+.env
+.env.*
+
+
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+
+# Arquivos compilados do python
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# Cache de testes e ferramentas
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+*.log

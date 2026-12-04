@@ -8,7 +8,7 @@ class UserCreate(BaseModel):
 
 
 class PaymentCreate(BaseModel):
-    amount: float = Field(gt=0, description='Valor do pagamento em BRL')
+    amount: float = Field(gt=0, description='Valor do pagamento em reais')
     subject: str = Field(min_length=1, max_length=128, description='Descrição curta do pagamento')
 
 

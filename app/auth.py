@@ -3,9 +3,16 @@ from pwdlib import PasswordHash
 from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
+from models import User
 
 from fastapi import HTTPException, status, Depends, status
+from fastapi.security import OAuth2PasswordBearer
 from typing import Annotated
+
+from sqlalchemy.orm import Session
+from app.dependencies import get_db
+
+oauth2_scheme = OAuth2PasswordBearer()
 
 
 load_dotenv()
@@ -62,7 +69,7 @@ def create_access_token(data: dict):
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
 
-async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
+async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: Session = Depends(get_db)):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Credenciais inválidas",
@@ -70,13 +77,14 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     )
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        username: str = payload.get("sub")
-        if username is None:
+        user_id = payload.get("sub")
+        if user_id is None:
             raise credentials_exception
     except JWTError:
         raise credentials_exception
+    
+    user = db.query(User).filter(User.user_id == int(user_id)).first()
+    if user is None:
+        raise credentials_exception
 
-    # Aqui você buscaria o usuário no banco. Para simplificar no desafio,
-    # pode ter um dicionário fixo de usuários (ex: {"admin": {"password": hash...}}).
-    # O importante é: se o token é válido, o "usuário" existe.
-    return {"username": username}
+    return user

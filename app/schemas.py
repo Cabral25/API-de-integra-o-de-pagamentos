@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from datetime import datetime
+from decimal import Decimal
 
 
 class UserCreate(BaseModel):
@@ -8,7 +9,8 @@ class UserCreate(BaseModel):
 
 
 class PaymentCreate(BaseModel):
-    amount: float = Field(gt=0, description='Valor do pagamento em reais')
+    # Decimal serve para manter uma represenatação adequada para valores monetários
+    amount: Decimal = Field(gt=0, max_digits=10, decimal_places=2, description='Valor do pagamento em reais')
     subject: str = Field(min_length=1, max_length=128, description='Descrição curta do pagamento')
 
 
@@ -16,7 +18,7 @@ class PaymentResponse(BaseModel):
     id: int
     out_trade_no: str
     trade_no: str | None = None
-    amount: float
+    amount: Decimal
     subject: str | None = None
     status: str
     pay_url: str | None = None

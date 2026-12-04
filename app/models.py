@@ -1,8 +1,6 @@
 from sqlalchemy import Column, Integer, String, Boolean, Text, ForeignKey, DateTime, Numeric, func
 from app.database import Base
 
-from datetime import datetime, timezone
-
 
 class User(Base):
     __tablename__ = 'users'

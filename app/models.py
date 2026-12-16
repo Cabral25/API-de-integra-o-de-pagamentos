@@ -38,7 +38,6 @@ class Transaction(Base):
     amount = Column(Numeric(10, 2), nullable=False)
     subject = Column(String, nullable=False)
     status = Column(Enum(PaymentStatus), default=PaymentStatus.PENDING, nullable=False)
-    checkout_url = Column(String, nullable=True)
-    pay_url = Column(String, nullable=True)  # link de pagamento, se houver
+    checkout_url = Column(String, nullable=True) # link de pagamento, se houver  
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(),  onupdate=func.now())

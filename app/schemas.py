@@ -12,6 +12,7 @@ class PaymentCreate(BaseModel):
     # Decimal serve para manter uma represenatação adequada para valores monetários
     amount: Decimal = Field(gt=0, max_digits=10, decimal_places=2, description='Valor do pagamento em reais')
     subject: str = Field(min_length=1, max_length=128, description='Descrição curta do pagamento')
+    checkout_url: str | None = None
 
 
 class PaymentResponse(BaseModel):
@@ -24,3 +25,6 @@ class PaymentResponse(BaseModel):
     pay_url: str | None = None
     created_at: datetime
     updated_at: datetime | None = None
+    
+    class DictConfig:
+        from_attributes = True

@@ -12,6 +12,9 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from app.dependencies import get_db
 
+# O OAuth2PasswordBearer é um helper do fastapi que faz duas coisas:
+# Lê e retorna o token do header de requisição
+# Integra com o Swagger (botão Authorize)
 oauth2_scheme = OAuth2PasswordBearer()
 
 

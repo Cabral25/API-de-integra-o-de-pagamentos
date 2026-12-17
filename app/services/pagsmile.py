@@ -40,7 +40,7 @@ def generate_signature(body: str):
 
 
 async def create_payment(payload: dict):
-    """"
+    """
         Transforma os dados em JSON, assina esse JSON
         e envia a requisição.
     """
